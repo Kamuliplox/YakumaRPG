@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3 uid="uid://bywxkohld8mbt"]
+
+[ext_resource type="Script" uid="uid://846ia072b3dj" path="res://Scripts/Menu/MainMenu.gd" id="1_h7084"]
+[ext_resource type="Texture2D" uid="uid://6nl11e2468y3" path="res://Assets/Images/Menu/portada6.png" id="2_uw0ty"]
+[ext_resource type="Texture2D" uid="uid://cl4l5uhjg5i2d" path="res://Assets/Images/Menu/playButton.png" id="3_ac4b6"]
+[ext_resource type="Texture2D" uid="uid://ce2u0xtxpgfkt" path="res://Assets/Images/Menu/arrow1.png" id="4_x2cqt"]
+[ext_resource type="Texture2D" uid="uid://c4k3k6g2ydek8" path="res://Assets/Images/Menu/arrow2.png" id="5_5buhm"]
+[ext_resource type="Texture2D" uid="uid://b6tcn0ji8fq4s" path="res://Assets/Images/Menu/arrow3.png" id="6_et8ab"]
+[ext_resource type="Texture2D" uid="uid://quchu2km18qj" path="res://Assets/Images/Menu/arrow4.png" id="7_7fq4t"]
+[ext_resource type="AudioStream" uid="uid://c3mppbgcbnn0e" path="res://Assets/Audios/move.wav" id="8_ac4b6"]
+[ext_resource type="AudioStream" uid="uid://1nvfua7vffgc" path="res://Assets/Audios/select.wav" id="9_x2cqt"]
+[ext_resource type="Texture2D" uid="uid://bj7fwxl1kp77" path="res://Assets/Images/Menu/uSure.png" id="10_5buhm"]
+[ext_resource type="Texture2D" uid="uid://b1vjy3sab2g6x" path="res://Assets/Images/Menu/arrowRight.png" id="11_et8ab"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_c61og"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_x2cqt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5buhm")
+}],
+"loop": true,
+"name": &"arrowUp",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kqh14"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_et8ab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_7fq4t")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_h7084")
+
+[node name="background" type="Sprite2D" parent="."]
+position = Vector2(320, 180)
+texture = ExtResource("2_uw0ty")
+
+[node name="menuContainer" type="BoxContainer" parent="."]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 0
+offset_top = 151.0
+offset_right = 226.0
+offset_bottom = 331.0
+
+[node name="optionButton" type="Sprite2D" parent="menuContainer"]
+position = Vector2(137, 39)
+texture = ExtResource("3_ac4b6")
+
+[node name="arrowUp" type="AnimatedSprite2D" parent="."]
+position = Vector2(139, 160)
+sprite_frames = SubResource("SpriteFrames_c61og")
+animation = &"arrowUp"
+
+[node name="arrowDown" type="AnimatedSprite2D" parent="."]
+position = Vector2(139, 222)
+sprite_frames = SubResource("SpriteFrames_kqh14")
+
+[node name="changeOption" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_ac4b6")
+
+[node name="selectOption" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_x2cqt")
+
+[node name="ConfirmPopup" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="popupBG" type="Sprite2D" parent="ConfirmPopup"]
+position = Vector2(159, 194)
+texture = ExtResource("10_5buhm")
+
+[node name="buttonY" type="Sprite2D" parent="ConfirmPopup"]
+
+[node name="buttonN" type="Sprite2D" parent="ConfirmPopup"]
+
+[node name="arrowRightYes" type="Sprite2D" parent="ConfirmPopup"]
+position = Vector2(55, 213)
+texture = ExtResource("11_et8ab")
+
+[node name="arrowRightNo" type="Sprite2D" parent="ConfirmPopup"]
+position = Vector2(55, 234)
+texture = ExtResource("11_et8ab")
